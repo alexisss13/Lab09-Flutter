@@ -1,38 +1,51 @@
-import 'package:fl_componentes/themes/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:fl_componentes/themes/app_theme.dart';
 
 class CustomCardType1 extends StatelessWidget {
-  const CustomCardType1({
-    super.key,
-  });
+  const CustomCardType1({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Column(
-        children: [
-          ListTile(
-            leading: Icon(Icons.photo_album, color: AppTheme.primary,),
-            title: Text('Hola soy un título'),
-            subtitle: Text('Este es una descripción del título'),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 10),
-            child: Row(
+      elevation: 6,
+      shadowColor: Colors.red.withOpacity(0.2),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          children: [
+            const ListTile(
+              leading: Icon(Icons.photo, color: Colors.grey, size: 36),
+              title: Text(
+                'Título de la tarjeta',
+                style: TextStyle(fontWeight: FontWeight.normal),
+              ),
+              subtitle: Text(
+                'Este es un subtítulo de la tarjeta creada, para poder probarla en Flutter',
+              ),
+            ),
+            Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(
-                  onPressed: (){}, 
-                  child: Text('Cancelar')
+                  onPressed: () {},
+                  child: const Text(
+                    'Procesar',
+                    style: TextStyle(color: Colors.red),
                   ),
+                ),
                 TextButton(
-                  onPressed: (){}, 
-                  child: Text('OK')
-                  )
+                  onPressed: () {},
+                  child: const Text(
+                    'Cancelar',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
               ],
             ),
-          )                
-        ],
+          ],
+        ),
       ),
     );
   }
